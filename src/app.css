@@ -1,0 +1,15 @@
+body {
+	padding: 1rem;
+}
+
+/* html, */
+/* body { */
+/* 	margin: 0; */
+/* 	height: 100%; */
+/* 	overflow: hidden; */
+/* } */
+
+h1 {
+	line-height: 1;
+	text-transform: capitalize;
+}
