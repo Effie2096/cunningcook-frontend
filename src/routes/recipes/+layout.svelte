@@ -42,7 +42,10 @@
 	}
 	.recipe-button {
 		width: 96%;
-		background-color: rgb(16 14 23 / 100%);
+		border-color: var(--pico-primary-border);
+		border-width: var(--pico-border-width);
+		border-radius: 0.2em;
+		border-style: solid;
 		margin: 0.1rem;
 		padding-left: 0.5rem;
 	}

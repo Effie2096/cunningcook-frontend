@@ -2,7 +2,7 @@
 	import type { PageProps } from "./$types";
 
 	let { data }: PageProps = $props();
-	let recipe = $derived(data.recipe);
+	let recipe: Recipe = $derived(data.recipe);
 </script>
 
 <h1>{recipe.metadata.name}</h1>
@@ -17,8 +17,23 @@
 				<tbody>
 					{#each Object.entries(recipe.metadata).filter(([key, _value]) => key != "name" && key != "image") as [key, value]}
 						<tr>
-							<th scope="row">{key}:</th>
-							<td>{value}</td>
+							<th scope="row"
+								>{key
+									.split(/(?<![A-Z])(?=[A-Z])/)
+									.map((s) => s.charAt(0).toUpperCase() + s.slice(1))
+									.join(" ")}:</th
+							>
+							{#if key == "tags" || key == "mealType"}
+								<td>
+									<div class="tags">
+										{#each value.split(",") as tag}
+											<mark class="recipe-tag">{tag}</mark>
+										{/each}
+									</div>
+								</td>
+							{:else}
+								<td>{value}</td>
+							{/if}
 						</tr>
 					{/each}
 				</tbody>
@@ -96,12 +111,32 @@
 		padding: 0.3rem;
 	}
 
-	.metadata tr :nth-child(1) {
-		background-color: rgba(21, 25, 26, 1);
+	.metadata tr th {
+		background-color: var(--pico-secondary-background);
+		color: var(--pico-secondary-inverse);
 		width: 10rem;
 		text-align: right;
 		border-bottom: none;
 		border-radius: 0.3rem;
+	}
+
+	.metadata .tags {
+		display: flex;
+		flex-wrap: wrap;
+		width: 100%;
+	}
+
+	.metadata .recipe-tag {
+		border-radius: 5px;
+		line-height: 1.4em;
+		padding-bottom: 0.2rem;
+		padding-left: 0.5rem;
+		padding-right: 0.5rem;
+		margin-bottom: 0.2em;
+		text-wrap-mode: nowrap;
+		margin-right: 0.5rem;
+		text-align: center;
+		user-select: none;
 	}
 
 	.method {
